@@ -1,0 +1,33 @@
+name: 'delta_demo'
+version: '1.1'
+config-version: 2
+
+profile: 'databricks_demo'
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+seed-paths: ["seeds"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_modules"
+
+models:
+  delta_demo:
+
+    bronze:
+      +materialized: table
+      +schema: dbtcloud_bronze_layer
+
+    silver:
+      +materialized: table
+      +schema: dbtcloud_silver_layer
+
+    gold:
+      +materialized: table
+      +schema: dbtcloud_gold_layer
+
+seeds:
+  +schema: dbtcloud_raw_layer
